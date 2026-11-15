@@ -81,7 +81,7 @@ function M1_calculations()
     function draw_model()
         t = R.time_min;
 
-        % --- Tab 1: composite runoff coefficient ---
+
         cla(axC);  hold(axC, 'on');
         patch(axC, [15 30 30 15], [0 0 1 1], [0.38 0.95 1.00], 'FaceAlpha', 0.4, 'EdgeColor', 'none');
         plot(axC, R.curve_pct, R.curve_C, 'b-', 'LineWidth', 2);
@@ -92,7 +92,6 @@ function M1_calculations()
         xlabel(axC, 'Bioretention area share (%)');  ylabel(axC, 'C_{composite}');
         legend(axC, {'Realistic zone (15-30%)', 'C_{composite} curve', 'Operating point'});
 
-        % --- Tab 2 top: inflow rate vs what the soil can swallow ---
         cla(axF);  hold(axF, 'on');
         plot(axF, t, R.inflow_Lps, 'r-', 'LineWidth', 1.5);
         plot(axF, [t(1) t(end)], [R.k_Lps R.k_Lps], 'b--', 'LineWidth', 1.5);
@@ -103,14 +102,14 @@ function M1_calculations()
         xlabel(axF, 'Time (min)');  ylabel(axF, 'Flow (L/s)');
         legend(axF, {'Inflow', 'Soil infiltration limit'});
 
-        % --- Tab 2 bottom: soil saturation ---
+      
         cla(axS);
         plot(axS, t, R.soil_sat, 'm-', 'LineWidth', 1.6);
         grid(axS, 'on');  ylim(axS, [0 110]);
         title(axS, 'Stage 2: soil saturation');
         xlabel(axS, 'Time (min)');  ylabel(axS, 'Saturation (%)');
 
-        % --- Tab 3 top: puddle depth h with thresholds ---
+
         cla(axH);  hold(axH, 'on');
         plot(axH, t, R.h_mm, 'g-', 'LineWidth', 1.8);
         plot(axH, [t(1) t(end)], [H_OPEN H_OPEN],   'r--', 'LineWidth', 1.3);
@@ -124,7 +123,6 @@ function M1_calculations()
         legend(axH, {'h', sprintf('Open at %d mm', H_OPEN), sprintf('Close below %d mm', H_CLOSE)}, ...
                'AutoUpdate', 'off', 'Location', 'northwest');
 
-        % --- Tab 3 bottom: cleared until C++ answers ---
         cla(axG);
         title(axG, 'Waiting for C++ result ...');
     end
@@ -137,8 +135,6 @@ function M1_calculations()
         end
 
         T = readtable(csv_in);
-
-        % Debug messages
         disp(['C++ rows: ' num2str(height(T))]);
         disp(['MATLAB rows: ' num2str(length(R.time_min))]);
 
@@ -157,8 +153,8 @@ function M1_calculations()
             );
 
         set_msg('C++ graph loaded');
-
     end
+
     function draw_gates(t,state)
 
         cla(axG);
@@ -216,13 +212,11 @@ function R = run_model(Cp, Cb, bio_pct, I, dur_min, ksat, A_total, dt, phi, soil
     A_pave = A_total - A_bio;
     C      = (Cp * A_pave + Cb * A_bio) / A_total;
 
-    % ---- Stage 1: water reaching the bio-retention ----
-    % (1 - C) is what the PDF says. The standard rational method uses C instead;
-    % to switch, change the next line to:  runoff_fraction = C;
+
     runoff_fraction = 1 - C;
     rate_Lps = runoff_fraction * I * A_total / 3600;     % L/s (1 mm on 1 m^2 = 1 L)
 
-    % ---- Stage 2: soil ----
+   
     cap_L = A_bio * soil_depth * phi * 1000;             % max soil storage [L]
     k_Lps = A_bio * ksat / 3600;                         % max infiltration [L/s]
 
@@ -249,7 +243,7 @@ function R = run_model(Cp, Cb, bio_pct, I, dur_min, ksat, A_total, dt, phi, soil
         h_mm(k)     = surf / A_bio;                      % L / m^2 = mm
     end
 
-    % ---- results ----
+ 
     R.time_min   = time_s(:) / 60;
     R.C          = C;
     R.vol_step   = vol_step;
