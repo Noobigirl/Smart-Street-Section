@@ -11,7 +11,7 @@ function M1_calculations()
     H_OPEN     = 50;      % mm (just like in the C++ code)
     H_CLOSE    = 40;      % mm (just like in the C++ code)
 
-    R = [];  last_key = 0;  cpp_msg = '';
+    R = [];   cpp_msg = '';
 
    
     fig = uifigure('Name', 'Smart Street Module 1', ...
@@ -72,7 +72,7 @@ function M1_calculations()
         draw_model()
   
         writetable(table(R.time_min, R.h_mm, 'VariableNames', {'time_min', 'h_mm'}), csv_out);
-        last_key = 0;
+        
         cpp_msg = 'CSV written. Waiting for C++ ...';
         refresh_summary();
         check_cpp();
@@ -130,67 +130,55 @@ function M1_calculations()
     end
 
     function check_cpp()
-        try
-            if ~isfile(csv_in)
-                set_msg('actuator_states.csv not found. Is the C++ program running?');
-                return
-            end
-            din  = dir(csv_in);
-            dout = dir(csv_out);
-            key  = din.datenum + dout.datenum;
-            if key == last_key, return, end          % nothing new
 
-            if din.datenum < dout.datenum
-                set_msg('Waiting for C++ to process the new CSV ...');
-                return
-            end
-            T = readtable(csv_in);
-            if height(T) ~= numel(R.time_min)
-                set_msg('C++ result does not match this run yet ...');
-                return
-            end
-            draw_gates(R.time_min, T.actuator_state);
-            last_key = key;
-            set_msg('C++ gate result loaded.');
-        catch err
-            set_msg(['C++ read error: ' err.message]);
+        if ~isfile(csv_in)
+            set_msg('actuator_states.csv not found');
+            return
         end
+
+        T = readtable(csv_in);
+
+        % Debug messages
+        disp(['C++ rows: ' num2str(height(T))]);
+        disp(['MATLAB rows: ' num2str(length(R.time_min))]);
+
+        % Make sure actuator_state exists
+        if ~ismember('actuator_state', T.Properties.VariableNames)
+            set_msg('Column actuator_state not found');
+            disp(T.Properties.VariableNames);
+            return
+        end
+
+        n = min(length(R.time_min), height(T));
+
+        draw_gates( ...
+            R.time_min(1:n), ...
+            T.actuator_state(1:n) ...
+            );
+
+        set_msg('C++ graph loaded');
+
     end
+    function draw_gates(t,state)
 
-    function draw_gates(t, state)
-        state = state(:) > 0.5;
-        n = numel(state);
-        d = diff([0; state; 0]);
-        i_open  = find(d == 1);
-        i_close = min(find(d == -1), n);
-        t_open  = t(i_open);
-        t_close = t(i_close);
+        cla(axG);
 
-        % bottom graph: gate state with shaded "open" periods
-        cla(axG);  hold(axG, 'on');
-        for k = 1:numel(t_open)
-            patch(axG, [t_open(k) t_close(k) t_close(k) t_open(k)], [0 0 1 1], ...
-                  [0.8 0.6 0.9], 'FaceAlpha', 0.5, 'EdgeColor', 'none');
-            text(axG, (t_open(k) + t_close(k)) / 2, 0.5, ...
-                 sprintf('open %.1f min\n%.1f to %.1f', t_close(k) - t_open(k), t_open(k), t_close(k)), ...
-                 'HorizontalAlignment', 'center');
-        end
-        stairs(axG, t, double(state), 'Color', [0.5 0 0.5], 'LineWidth', 2);
-        hold(axG, 'off');
-        grid(axG, 'on');
-        xlim(axG, [0 t(end)]);  ylim(axG, [-0.2 1.2]);
-        yticks(axG, [0 1]);  yticklabels(axG, {'CLOSED', 'OPEN'});
-        title(axG, sprintf('C++ gate state: opened %d time(s), open %.1f min in total', ...
-                           numel(t_open), sum(t_close - t_open)));
-        xlabel(axG, 'Time (min)');  ylabel(axG, 'Gate');
+        state = double(state);
 
-        % same open periods shaded on the puddle graph
-        delete(findobj(axH, 'Tag', 'gateband'));
-        for k = 1:numel(t_open)
-            yl = ylim(axH);
-            patch(axH, [t_open(k) t_close(k) t_close(k) t_open(k)], [0 0 yl(2) yl(2)], ...
-                  [0.8 0.6 0.9], 'FaceAlpha', 0.25, 'EdgeColor', 'none', 'Tag', 'gateband');
-        end
+        stairs(axG,t,state,'LineWidth',2);
+
+        grid(axG,'on');
+
+        ylim(axG,[-0.2 1.2]);
+
+        yticks(axG,[0 1]);
+        yticklabels(axG,{'CLOSED','OPEN'});
+
+        xlabel(axG,'Time (min)');
+        ylabel(axG,'Gate State');
+
+        title(axG,'Actuator State From C++');
+
     end
 
     function set_msg(m)
@@ -218,9 +206,9 @@ function M1_calculations()
 end
 
 
-% =========================================================================
+
 %  PART 1: CALCULATIONS (no graphics in here)
-% =========================================================================
+
 function R = run_model(Cp, Cb, bio_pct, I, dur_min, ksat, A_total, dt, phi, soil_depth)
 
     % ---- geometry and composite runoff coefficient ----
