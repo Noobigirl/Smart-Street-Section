@@ -42,6 +42,7 @@ config/icon="res://icon.svg"
 
 SimpleGrass="*uid://bfq0snth8sj3h"
 PhantomCameraManager="*uid://duq6jhf6unyis"
+RainManager="*uid://c4ug35q46hm5l"
 
 [display]
 
@@ -63,7 +64,6 @@ enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg", "res://addon
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.43529412, 0.4862745, 0.4862745, 1)
 
