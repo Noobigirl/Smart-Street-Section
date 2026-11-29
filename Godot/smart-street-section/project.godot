@@ -40,6 +40,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+SimulationManager="*uid://bqyofo04t7qc0"
 SimpleGrass="*uid://bfq0snth8sj3h"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 RainManager="*uid://c4ug35q46hm5l"

@@ -4,6 +4,187 @@
 script/source = "extends CanvasLayer
 
 @export var camera_manager: Node
+
+func _ready() -> void:
+	$PanelContainer.visible = false
+"
+
+[sub_resource type="GDScript" id="GDScript_iigh7"]
+script/source = "extends TypeButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_pressed() -> void:
+	on_pressed()
+"
+
+[sub_resource type="GDScript" id="GDScript_g0741"]
+script/source = "extends TypeButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_pressed() -> void:
+	on_pressed()
+"
+
+[sub_resource type="GDScript" id="GDScript_mbkrp"]
+script/source = "extends TypeButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_pressed() -> void:
+	on_pressed()
+"
+
+[sub_resource type="GDScript" id="GDScript_gncq1"]
+script/source = "extends SliderLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	slider_value_changed(value)
+"
+
+[sub_resource type="GDScript" id="GDScript_3b2oy"]
+script/source = "extends TypeButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func _on_pressed() -> void:
+	on_pressed()
+"
+
+[sub_resource type="GDScript" id="GDScript_lycr4"]
+script/source = "extends TypeButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_pressed() -> void:
+	on_pressed()
+"
+
+[sub_resource type="GDScript" id="GDScript_txs7k"]
+script/source = "extends TypeButton
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_pressed() -> void:
+	on_pressed()
+"
+
+[sub_resource type="GDScript" id="GDScript_2arcr"]
+script/source = "extends SliderLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	slider_value_changed(value)
+"
+
+[sub_resource type="GDScript" id="GDScript_pxi8h"]
+script/source = "extends SliderLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	slider_value_changed(value)
+"
+
+[sub_resource type="GDScript" id="GDScript_gwapw"]
+script/source = "extends SliderLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	slider_value_changed(value)
 "
 
 [sub_resource type="GDScript" id="GDScript_hxjm2"]
@@ -99,14 +280,16 @@ metadata/_tab_index = 0
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters" unique_id=1971558201]
 custom_maximum_size = Vector2(360, -1)
 layout_mode = 2
-theme_override_constants/margin_left = 5
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer" unique_id=1056970846]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="PavementControls" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer" unique_id=605033168]
 layout_mode = 2
@@ -122,32 +305,51 @@ autowrap_mode = 3
 
 [node name="FoldableContainer" type="FoldableContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls" unique_id=1731824770]
 layout_mode = 2
+folded = true
 title = "Pavement Surface type"
 
 [node name="ButtonContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer" unique_id=1714365592]
+visible = false
 layout_mode = 2
 
-[node name="Option1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer" unique_id=514790932]
+[node name="Brick Street" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer" unique_id=514790932 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Option 1"
+text = "Brick Street (0.70 - 0.85)"
+script = SubResource("GDScript_iigh7")
+min = 0.7
+max = 0.85
+slider = NodePath("../../../SliderContainer/HSlider")
 
-[node name="Option2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer" unique_id=1662317345]
+[node name="Concrete Street" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer" unique_id=1662317345 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Option 2"
+text = "Concrete Street (0.80 - 0.95)"
+script = SubResource("GDScript_g0741")
+min = 0.8
+max = 0.95
+slider = NodePath("../../../SliderContainer/HSlider")
 
-[node name="Option3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer" unique_id=1700582432]
+[node name="Asphaltic Street" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer" unique_id=1700582432 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Option 3"
+text = "Asphaltic Street (0.70 - 0.95)"
+script = SubResource("GDScript_mbkrp")
+min = 0.7
+max = 0.95
+slider = NodePath("../../../SliderContainer/HSlider")
 
 [node name="SliderContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls" unique_id=1765333129]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/SliderContainer" unique_id=1654368480]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/SliderContainer" unique_id=1654368480 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Pavement Runoff Coeff:                            value"
+text = "Pavement Runoff Coeff:                            "
+script = SubResource("GDScript_gncq1")
+slider = NodePath("../HSlider")
+label_text = "Pavement Runoff Coeff: "
+connected_parameter = "Cp"
 
 [node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/SliderContainer" unique_id=1911956093]
 layout_mode = 2
+step = 0.01
 
 [node name="BioRetentionControls" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer" unique_id=790101208]
 layout_mode = 2
@@ -163,46 +365,72 @@ autowrap_mode = 3
 
 [node name="FoldableContainer" type="FoldableContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls" unique_id=1255415399]
 layout_mode = 2
+folded = true
 title = "Bioretention Surface type"
 
 [node name="ButtonContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer" unique_id=1858873559]
+visible = false
 layout_mode = 2
 
-[node name="Option1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer" unique_id=920111762]
+[node name="BSM - Heavy Soil Flat" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer" unique_id=920111762 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Option 1"
+text = "BSM - Heavy Soil Flat 2% (0.10 -0.17)"
+script = SubResource("GDScript_3b2oy")
+min = 0.1
+max = 0.17
+slider = NodePath("../../../SliderContainer/HSlider")
 
-[node name="Option2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer" unique_id=989089381]
+[node name="Option2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer" unique_id=989089381 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Option 2"
+text = "BSM - Heavy Soil Flat 2% (0.05 -0.10)"
+script = SubResource("GDScript_lycr4")
+min = 0.05
+max = 0.1
+slider = NodePath("../../../SliderContainer/HSlider")
 
-[node name="Option3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer" unique_id=1695237717]
+[node name="Option3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer" unique_id=1695237717 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Option 3"
+text = "BSM - Heavy Soil Avg 2-7% (0.10-0.15)"
+script = SubResource("GDScript_txs7k")
+min = 0.1
+max = 0.15
+slider = NodePath("../../../SliderContainer/HSlider")
 
 [node name="SliderContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls" unique_id=1178269359]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer" unique_id=1196440491]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer" unique_id=1196440491 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Bioretention Runoff Coeff:                       value"
+text = "Bioretention Runoff Coeff:                       "
+script = SubResource("GDScript_2arcr")
+slider = NodePath("../HSlider")
+label_text = "Bioretention Runoff Coeff:  "
+connected_parameter = "Cb"
 
 [node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer" unique_id=1241904421]
 layout_mode = 2
+step = 0.01
 
 [node name="CatchmentGeometry" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer" unique_id=1699156637]
 layout_mode = 2
+alignment = 1
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry" unique_id=1989714237]
 layout_mode = 2
 text = "Catchment Geometry"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SliderContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry" unique_id=146438152]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1192406782]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1192406782 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Total Street Area                                     value"
+text = "Total Street Area                      "
+script = SubResource("GDScript_pxi8h")
+slider = NodePath("../HSlider")
+label_text = "Total Street Area  "
+connected_parameter = "Atotal"
 
 [node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1087151841]
 layout_mode = 2
@@ -210,9 +438,13 @@ layout_mode = 2
 [node name="SliderContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=811245452]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/SliderContainer" unique_id=495609016]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/SliderContainer" unique_id=495609016 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Bioretention Area Share                                  value"
+text = "Bioretention Area Share          "
+script = SubResource("GDScript_gwapw")
+slider = NodePath("../HSlider")
+label_text = "Bioretention Area Share          "
+connected_parameter = "bio_pct"
 
 [node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/SliderContainer" unique_id=644637337]
 layout_mode = 2
@@ -318,9 +550,19 @@ offset_right = -5.0
 offset_bottom = 36.0
 grow_horizontal = 0
 toggle_mode = true
-text = "Hide Menu"
+text = "Show Menu"
 script = SubResource("GDScript_mksn4")
 
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Brick Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Brick Street" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Concrete Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Concrete Street" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Asphaltic Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Asphaltic Street" method="_on_pressed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/SliderContainer/Label" method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer/BSM - Heavy Soil Flat" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer/BSM - Heavy Soil Flat" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer/Option2" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer/Option2" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer/Option3" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/FoldableContainer/ButtonContainer/Option3" method="_on_pressed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer/Label" method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/Label" method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/SliderContainer/Label" method="_on_h_slider_value_changed"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" method="_on_toggled"]
 [connection signal="pressed" from="CameraButton" to="CameraButton" method="_on_pressed"]
 [connection signal="toggled" from="HideShow" to="HideShow" method="_on_toggled"]
