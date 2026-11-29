@@ -168,6 +168,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 physics_interpolation_mode = 2
 transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.1075268e-08, -34.812286, 11.06094, 0)
 top_level = true
+near = 0.01
 
 [node name="PhantomCameraHost" type="Node" parent="MainCamera" unique_id=17661313]
 process_priority = 300
@@ -202,7 +203,6 @@ shape = SubResource("BoxShape3D_1ffxv")
 debug_color = Color(0.7696154, 0.40394756, 0.50025624, 0.85490197)
 
 [node name="StreetSection" parent="." unique_id=857182125 instance=ExtResource("1_132de")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16953087, 0, 0)
 
 [node name="RChannel" type="Node3D" parent="." unique_id=1324923146]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.3962145, 0.6187515, -15.323936)
