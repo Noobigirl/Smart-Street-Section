@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="11_3cop3"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="12_1fro8"]
 [ext_resource type="PackedScene" uid="uid://lnqoypv8jc76" path="res://ui/sim_menu/simulation_menu.tscn" id="15_8tiwq"]
+[ext_resource type="PackedScene" uid="uid://5kn1nd4ge742" path="res://3d_scenes/water.tscn" id="15_jniag"]
 
 [sub_resource type="Resource" id="Resource_1fro8"]
 script = ExtResource("12_1fro8")
@@ -55,7 +56,7 @@ refraction_enabled = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ffxv"]
 size = Vector3(30, 0.3, 30)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mpkwp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8tiwq"]
 render_priority = 0
 shader = ExtResource("6_eoo5s")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -138,10 +139,11 @@ cameras = [NodePath("MainCamera3D"), NodePath("InChannelCamera3D"), NodePath("Si
 metadata/_custom_type_script = "uid://cf45b1yywgln2"
 
 [node name="InChannelCamera3D" type="Node3D" parent="CameraManager" unique_id=1827588005]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.926044, -1.7127342, 6.99839)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22.485744, -1.2574368, 6.99839)
 script = ExtResource("11_3cop3")
 tween_resource = SubResource("Resource_1fro8")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+metadata/_edit_lock_ = true
 
 [node name="MainCamera3D" type="Node3D" parent="CameraManager" unique_id=2036788597]
 transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.1075268e-08, -34.812286, 11.06094, 0)
@@ -149,6 +151,7 @@ script = ExtResource("11_3cop3")
 priority = 5
 tween_resource = SubResource("Resource_3cop3")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+metadata/_edit_lock_ = true
 
 [node name="SideCamera3D" type="Node3D" parent="CameraManager" unique_id=971175348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.905529, 23.157785)
@@ -203,9 +206,11 @@ shape = SubResource("BoxShape3D_1ffxv")
 debug_color = Color(0.7696154, 0.40394756, 0.50025624, 0.85490197)
 
 [node name="StreetSection" parent="." unique_id=857182125 instance=ExtResource("1_132de")]
+metadata/_edit_lock_ = true
 
 [node name="RChannel" type="Node3D" parent="." unique_id=1324923146]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.3962145, 0.6187515, -15.323936)
+metadata/_edit_lock_ = true
 
 [node name="MiddleChannel" parent="RChannel" unique_id=471620333 instance=ExtResource("4_1c485")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.273935, -0.79875153, -20.396215)
@@ -242,6 +247,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.2
 
 [node name="LChannel" type="Node3D" parent="." unique_id=252729681]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.3962145, 0.6187515, -1.3190079)
+metadata/_edit_lock_ = true
 
 [node name="MiddleChannel" parent="LChannel" unique_id=2127970537 instance=ExtResource("4_1c485")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.273935, -0.79875153, -20.396215)
@@ -276,8 +282,12 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.6
 [node name="grasspatch5" parent="LChannel/Dirt" unique_id=1965841860 instance=ExtResource("1_83jsx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.241763, 1.091613, -7.022627)
 
+[node name="Water" parent="." unique_id=502722269 instance=ExtResource("15_jniag")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.061553955, -0.036485434, 6.9535656)
+metadata/_edit_lock_ = true
+
 [node name="SimpleGrassTextured" type="MultiMeshInstance3D" parent="." unique_id=1529105742]
-material_override = SubResource("ShaderMaterial_mpkwp")
+material_override = SubResource("ShaderMaterial_8tiwq")
 multimesh = SubResource("MultiMesh_mpkwp")
 script = ExtResource("9_3cop3")
 sgt_radius = 2.0

@@ -1,9 +1,7 @@
 shader_type spatial;
+render_mode blend_mix, unshaded, cull_disabled, depth_draw_never;
 
-render_mode blend_mix, unshaded, cull_disabled, depth_draw_opaque;
-
-uniform sampler2D screen_texture : hint_screen_texture;
-
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D normal1tex : hint_normal;
 uniform sampler2D normal2tex : hint_normal;
 
@@ -24,9 +22,10 @@ uniform float ripple_highlight : hint_range(0.0, 1.0, 0.01) = 0.25;
 
 // Normalized fill level (0.0 = empty, 1.0 = full) and local Y bounds
 uniform float fill : hint_range(0.0, 1.0, 0.001) = 0.0;
-uniform float min_y = -0.5;
-uniform float max_y = 0.5;
+uniform float min_y = -0.3;
+uniform float max_y = 0.3;
 uniform float wave_amp = 0.03;
+uniform float wave_freq = 4.0;
 
 varying vec2 uv1;
 varying vec2 uv2;
@@ -34,15 +33,8 @@ varying vec3 local_pos;
 
 void vertex() {
 	local_pos = VERTEX;
-
 	uv1 = UV + speed1 * TIME;
 	uv2 = UV + speed2 * TIME;
-
-	float active_fill = smoothstep(0.001, 0.05, fill);
-	float wave = sin(VERTEX.x * 2.0 + TIME * 1.2) * wave_amp * active_fill;
-	wave += cos(VERTEX.z * 2.0 + TIME * 1.2) * wave_amp * active_fill;
-
-	VERTEX.y += wave;
 }
 
 void fragment() {
@@ -50,7 +42,12 @@ void fragment() {
 		discard;
 	}
 
-	float water_height = mix(min_y, max_y, clamp(fill, 0.0, 1.0));
+	// Calculate wavy waterline in fragment so the bottom of the mesh stays locked
+	float active_fill = smoothstep(0.001, 0.05, fill) * (1.0 - smoothstep(0.95, 1.0, fill));
+	float wave = (sin(local_pos.x * wave_freq + TIME * 1.5) + cos(local_pos.z * wave_freq + TIME * 1.2)) * 0.5 * wave_amp * active_fill;
+
+	float water_height = mix(min_y, max_y, clamp(fill, 0.0, 1.0)) + wave;
+
 	if (local_pos.y > water_height) {
 		discard;
 	}

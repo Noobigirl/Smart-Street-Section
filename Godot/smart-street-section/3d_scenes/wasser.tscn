@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ciyocn5hp4x5r"]
+
+[ext_resource type="Script" uid="uid://bdjnui1nluv5b" path="res://3d_scenes/water_fill.gd" id="1_d1mod"]
+[ext_resource type="Shader" uid="uid://dhjqbb1wiqi4g" path="res://3d_scenes/water_fill.gdshader" id="2_sjnfc"]
+[ext_resource type="PackedScene" uid="uid://d4gdhngi5fhl3" path="res://assets/Models/water/water.glb" id="3_r4gv3"]
+[ext_resource type="PackedScene" uid="uid://d3yg5tqyritb2" path="res://assets/Models/middleChannel/middle_channel.glb" id="4_plhji"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mksn4"]
+size = Vector3(2.5, 2, 45)
+
+[node name="Wasser" type="Node3D" unique_id=3405380]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=993634102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.971277, -0.9361477, 0)
+mesh = SubResource("BoxMesh_mksn4")
+
+[node name="WaterAccumulator" type="Node" parent="." unique_id=7044394 node_paths=PackedStringArray("water_mesh")]
+script = ExtResource("1_d1mod")
+water_mesh = NodePath("../MeshInstance3D")
+water_shader = ExtResource("2_sjnfc")
+metadata/_custom_type_script = "uid://bdjnui1nluv5b"
+
+[node name="blockbench_export" parent="." unique_id=289059451 instance=ExtResource("3_r4gv3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.090084, 7.450581e-09, 49.09838)
+
+[node name="blockbench_export2" parent="." unique_id=827905708 instance=ExtResource("4_plhji")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.049973, 0, 49.182064)

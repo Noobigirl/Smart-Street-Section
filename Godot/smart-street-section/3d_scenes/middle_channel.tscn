@@ -2,31 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://d3yg5tqyritb2" path="res://assets/Models/middleChannel/middle_channel.glb" id="1_1nav3"]
 [ext_resource type="Script" uid="uid://befwp8hswkm6t" path="res://3d_scenes/overlay_feedback.gd" id="2_5v74g"]
-[ext_resource type="Script" uid="uid://bdjnui1nluv5b" path="res://3d_scenes/water_fill.gd" id="3_ss7y5"]
-[ext_resource type="Shader" uid="uid://dhjqbb1wiqi4g" path="res://3d_scenes/water_fill.gdshader" id="4_62t0a"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_62t0a"]
-size = Vector3(4, 2.5, 12)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k7n7b"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0)
 
 [node name="MiddleChannel" unique_id=471620333 instance=ExtResource("1_1nav3")]
 
-[node name="InteractiveObject" type="Node" parent="middle" parent_id_path=PackedInt32Array(974462633) index="0" unique_id=2044540975]
+[node name="InteractiveObject" type="Node" parent="middle" parent_id_path=PackedInt32Array(802147335) index="0" unique_id=2044540975]
 script = ExtResource("2_5v74g")
 metadata/_custom_type_script = "uid://befwp8hswkm6t"
-
-[node name="WaterAccumulator" type="Node" parent="." index="1" unique_id=96198414 node_paths=PackedStringArray("water_csg")]
-script = ExtResource("3_ss7y5")
-water_csg = NodePath("../Water")
-water_shader = ExtResource("4_62t0a")
-metadata/_custom_type_script = "uid://bdjnui1nluv5b"
-
-[node name="Water" type="CSGMesh3D" parent="." index="2" unique_id=415276955]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.0800525, 0)
-cast_shadow = 0
-gi_mode = 0
-mesh = SubResource("BoxMesh_62t0a")
-material = SubResource("StandardMaterial3D_k7n7b")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://5kn1nd4ge742"]
+
+[ext_resource type="Script" uid="uid://bdjnui1nluv5b" path="res://3d_scenes/water_fill.gd" id="1_d1mod"]
+[ext_resource type="Shader" uid="uid://dhjqbb1wiqi4g" path="res://3d_scenes/water_fill.gdshader" id="2_sjnfc"]
+[ext_resource type="PackedScene" uid="uid://d4gdhngi5fhl3" path="res://assets/Models/water/water.glb" id="3_r4gv3"]
+
+[node name="Water" unique_id=502722269 instance=ExtResource("3_r4gv3")]
+
+[node name="middle" parent="." index="0" unique_id=792887812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.5, 0, 0, 0)
+
+[node name="WaterAccumulator" type="Node" parent="." index="1" unique_id=605698021 node_paths=PackedStringArray("water_mesh")]
+script = ExtResource("1_d1mod")
+water_mesh = NodePath("../middle")
+water_shader = ExtResource("2_sjnfc")
+metadata/_custom_type_script = "uid://bdjnui1nluv5b"
