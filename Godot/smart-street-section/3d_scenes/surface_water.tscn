@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvdru78w1wbkx"]
+
+[ext_resource type="Script" uid="uid://bdjnui1nluv5b" path="res://3d_scenes/water_fill.gd" id="1_jy4et"]
+[ext_resource type="Shader" uid="uid://dhjqbb1wiqi4g" path="res://3d_scenes/water_fill.gdshader" id="2_rs17j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mksn4"]
+size = Vector3(4, 1, 50)
+
+[node name="SurfaceWater" type="Node3D" unique_id=360131633]
+
+[node name="SurfaceWater" type="MeshInstance3D" parent="." unique_id=1226929263]
+transparency = 1.0
+mesh = SubResource("BoxMesh_mksn4")
+
+[node name="WaterAccumulator" type="Node" parent="." unique_id=1561318146 node_paths=PackedStringArray("water_mesh")]
+script = ExtResource("1_jy4et")
+water_mesh = NodePath("../SurfaceWater")
+water_shader = ExtResource("2_rs17j")
+metadata/_custom_type_script = "uid://bdjnui1nluv5b"

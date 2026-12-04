@@ -1,11 +1,13 @@
 extends Node
 
+signal results_updated()
+
 # INPUT PARAMETERS
 var parameters = {
 	"Cp": 0.70,
 	"Cb": 0.10,
-	"Atotal": 50.0,
-	"bio_pct": 20.0,
+	"Atotal": 1015.0,
+	"bio_pct": 41.0,
 	"I_mean": 50.0,
 	"storm_dur_min": 30.0,
 	"dt": 1.0,
@@ -17,24 +19,22 @@ var parameters = {
 # LATEST SIMULATION OUTPUTS
 var results = {}
 
-## Reference to C++ simulation object
-#var engine
-#
-#signal results_updated(results)
-#
-#
-#func update_parameter(key: String, value: float):
-	#parameters[key] = value
-#
-	#if engine:
-		#engine.set_parameter(key, value)
-#
-#
-#func advance_simulation():
-	#if not engine:
-		#return
-#
-	#engine.step()
-#
-	#results = engine.get_results()
-	#results_updated.emit(results)
+
+func _ready() -> void:
+	calculate_composite()
+
+
+
+func set_parameter(key: String, value: float) -> void:
+	parameters[key] = value
+	calculate_composite()
+
+
+# Call this when either runoff coefficient changes.
+func calculate_composite() -> void:
+	var bio_fraction: float = parameters["bio_pct"] / 100.0
+	var cp: float = parameters["Cp"]
+	var cb: float = parameters["Cb"]
+
+	results["C_comp"] = cp * (1.0 - bio_fraction) + cb * bio_fraction
+	results_updated.emit()

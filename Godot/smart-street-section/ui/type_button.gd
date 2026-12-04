@@ -9,6 +9,7 @@ extends Button
 @export var slider: HSlider
 
 func on_pressed() -> void:
+	slider.editable = true
 	slider.min_value = min
 	slider.max_value = max
 	slider.value = min
