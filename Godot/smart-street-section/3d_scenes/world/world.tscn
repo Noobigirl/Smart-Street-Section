@@ -88,14 +88,36 @@ curve = SubResource("Curve_uaicp")
 [sub_resource type="GDScript" id="GDScript_hixgh"]
 script/source = "extends GPUParticles3D
 
+@export var max_rain_intensity: float = 120.0
+@export var max_particle_amount: int = 4000
+@export var min_rain_speed: float = 0.5
+@export var max_rain_speed: float = 2.5
 
 
 func _ready() -> void:
-	#connecting rain signal to function
-	RainManager.rain.connect(toggle_emitting)
+	amount = maxi(1, max_particle_amount)
 
-func toggle_emitting(toggle: bool):
+	RainManager.rain.connect(toggle_emitting)
+	SimulationManager.results_updated.connect(update_intensity)
+
+	update_intensity()
+	emitting = RainManager.is_raining
+
+
+func toggle_emitting(toggle: bool) -> void:
 	emitting = toggle
+
+
+func update_intensity() -> void:
+	var intensity: float = SimulationManager.parameters[\"I_mean\"]
+	var intensity_ratio: float = clampf(
+		intensity / maxf(max_rain_intensity, 0.001),
+		0.0,
+		1.0
+	)
+
+	amount_ratio = intensity_ratio
+	speed_scale = lerpf(min_rain_speed, max_rain_speed, intensity_ratio)
 "
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jniag"]
@@ -329,3 +351,4 @@ metadata/SimpleGrassTextured = "2.0.5"
 
 [node name="SurfaceWater" parent="." unique_id=360131633 instance=ExtResource("16_jniag")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 2.820941, 9.540014)
+metadata/_edit_lock_ = true

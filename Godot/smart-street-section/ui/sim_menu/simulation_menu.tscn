@@ -491,6 +491,7 @@ text = "Precipitation Intensity = "
 script = SubResource("GDScript_o3otv")
 slider = NodePath("../HSlider")
 label_text = "Precipitation Intensity = "
+connected_parameter = "I_mean"
 
 [node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer" unique_id=1545394042]
 layout_mode = 2
@@ -505,6 +506,7 @@ text = "Rain Duration (minutes): "
 script = SubResource("GDScript_24vkm")
 slider = NodePath("../HSlider2")
 label_text = "Rain Duration (minutes): "
+connected_parameter = "storm_dur_min"
 
 [node name="HSlider2" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer" unique_id=407993890]
 layout_mode = 2
@@ -518,6 +520,7 @@ text = "Simulation Time Step dt (seconds) = "
 script = SubResource("GDScript_whygt")
 slider = NodePath("../HSlider3")
 label_text = "Simulation Time Step dt (seconds) = "
+connected_parameter = "dt"
 
 [node name="HSlider3" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer" unique_id=41988224]
 layout_mode = 2

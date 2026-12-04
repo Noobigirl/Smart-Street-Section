@@ -5,5 +5,4 @@ signal rain(is_raining:bool)
 
 
 var is_raining: bool = false
-var rain_intensity: float = 1.0
 var rain_speed: float = 10.0
