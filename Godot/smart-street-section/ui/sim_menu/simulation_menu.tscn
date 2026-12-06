@@ -114,14 +114,20 @@ func _on_results_updated() -> void:
 [sub_resource type="GDScript" id="GDScript_hxjm2"]
 script/source = "extends Button
 
-func _on_toggled(toggled_on: bool) -> void:
-	RainManager.is_raining = !RainManager.is_raining # toggling the rain
-	if RainManager.is_raining:
-		text = \"Stop Rain\"
-	else:
-		text = \"Start Rain\"
-	# emitting rain signal to be used by GPU particles
-	RainManager.rain.emit(RainManager.is_raining)
+#func _on_toggled(toggled_on: bool) -> void:
+	#RainManager.is_raining = !RainManager.is_raining # toggling the rain
+	#if RainManager.is_raining:
+		#text = \"Stop Rain\"
+	#else:
+		#text = \"Start Rain\"
+	## emitting rain signal to be used by GPU particles
+	#RainManager.rain.emit(RainManager.is_raining)
+
+	
+
+
+func _on_pressed() -> void:
+	MatlabBridge.request_simulation()
 "
 
 [sub_resource type="GDScript" id="GDScript_o3otv"]
@@ -213,6 +219,74 @@ func _on_toggled(toggled_on: bool) -> void:
 	else:
 		text = \"Show Menu\"
 	
+"
+
+[sub_resource type="GDScript" id="GDScript_bah46"]
+script/source = "extends Control
+
+signal state_changed(state: Dictionary)
+
+@onready var time_slider: VSlider = $VSlider
+@onready var time_label: Label = $Label
+
+var current_state: Dictionary = {}
+
+
+func _ready() -> void:
+	time_slider.editable = false
+	time_label.text = \"Time: --:--\"
+
+	time_slider.value_changed.connect(_on_time_changed)
+	MatlabBridge.simulation_loaded.connect(_on_simulation_loaded)
+
+	# Also handle a timeline loaded before this node was created.
+	if not MatlabBridge.timeline.is_empty():
+		_on_simulation_loaded()
+
+
+func _on_simulation_loaded() -> void:
+	var timeline: Array[Dictionary] = MatlabBridge.timeline
+
+	time_slider.min_value = 0.0
+	time_slider.max_value = timeline.back()[\"time_seconds\"]
+	time_slider.step = 0.0
+	time_slider.editable = true
+
+	time_slider.set_value_no_signal(0.0)
+	_on_time_changed(0.0)
+
+
+func _on_time_changed(time_seconds: float) -> void:
+	var timeline: Array[Dictionary] = MatlabBridge.timeline
+
+	if timeline.is_empty():
+		return
+
+	# Find the latest sample at or before the selected time.
+	var low: int = 0
+	var high: int = timeline.size() - 1
+
+	while low < high:
+		var middle: int = floori((low + high + 1) / 2.0)
+
+		if timeline[middle][\"time_seconds\"] <= time_seconds:
+			low = middle
+		else:
+			high = middle - 1
+
+	current_state = timeline[low].duplicate()
+
+	# Preserve existing results such as C_comp.
+	SimulationManager.results.merge(current_state, true)
+
+	var sample_time: float = current_state[\"time_seconds\"]
+	var minutes: int = floori(sample_time / 60.0)
+	var seconds: int = floori(sample_time) % 60
+
+	time_label.text = \"Time: %02d:%02d\" % [minutes, seconds]
+
+	SimulationManager.results_updated.emit()
+	state_changed.emit(current_state)
 "
 
 [node name="SimulationMenu" type="CanvasLayer" unique_id=1730296391]
@@ -418,7 +492,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1192406782 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Total Street Area =   1015                   "
+text = "Total Street Area =   1391                   "
 script = SubResource("GDScript_pxi8h")
 slider = NodePath("../HSlider")
 label_text = "Total Street Area  "
@@ -433,7 +507,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2" unique_id=495609016]
 layout_mode = 2
-text = "Bioretention Area Share  = 41 %        "
+text = "Bioretention Area Share  = 30 %        "
 
 [node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2" unique_id=644637337]
 visible = false
@@ -600,31 +674,40 @@ toggle_mode = true
 text = "Show Menu"
 script = SubResource("GDScript_mksn4")
 
-[node name="VSlider" type="VSlider" parent="." unique_id=412578404]
+[node name="TimeSlider" type="Control" parent="." unique_id=1531314833]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_bah46")
+
+[node name="Label" type="Label" parent="TimeSlider" unique_id=564964337]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1011.0
+offset_top = 116.0
+offset_right = 1076.0
+offset_bottom = 165.0
+grow_horizontal = 0
+text = "Time: 
+"
+
+[node name="VSlider" type="VSlider" parent="TimeSlider" unique_id=412578404]
+layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -135.0
-offset_top = -172.5
-offset_bottom = 172.5
+offset_left = 977.0
+offset_top = 131.5
+offset_right = 1112.0
+offset_bottom = 476.5
 grow_horizontal = 0
 grow_vertical = 2
-editable = false
 scrollable = false
-
-[node name="Label" type="Label" parent="." unique_id=564964337]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -101.0
-offset_top = 116.0
-offset_right = -36.0
-offset_bottom = 165.0
-grow_horizontal = 0
-text = "Time: 
-"
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Brick Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Brick Street" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Concrete Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Concrete Street" method="_on_pressed"]
@@ -637,6 +720,7 @@ text = "Time:
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/Label" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2/Label" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer3/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer3/Label" method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" method="_on_pressed"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" method="_on_toggled"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer/Label" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer/HSlider2" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer/Label2" method="_on_h_slider_value_changed"]

@@ -36,13 +36,15 @@ Shortcuts/density_decrement=Object(Shortcut,"resource_local_to_scene":false,"res
 
 config/name="Smart Street Section"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.8666667, 0.8666667, 0.85490197, 0.49411765)
 config/icon="res://icon.svg"
 
 [autoload]
 
-SimulationManager="*uid://bqyofo04t7qc0"
 SimpleGrass="*uid://bfq0snth8sj3h"
 PhantomCameraManager="*uid://duq6jhf6unyis"
+SimulationManager="*uid://bqyofo04t7qc0"
+MatlabBridge="*uid://bgonqyl3yx8yb"
 RainManager="*uid://c4ug35q46hm5l"
 
 [display]

@@ -169,7 +169,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 metadata/_edit_lock_ = true
 
 [node name="MainCamera3D" type="Node3D" parent="CameraManager" unique_id=2036788597]
-transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.1075268e-08, -34.812286, 11.06094, 0)
+transform = Transform3D(-4.371139e-08, 0.34202012, -0.93969256, 0, 0.93969256, 0.34202012, 1, 1.4950174e-08, -4.1075264e-08, -34.812286, 11.06094, 0)
 script = ExtResource("11_3cop3")
 priority = 5
 tween_resource = SubResource("Resource_3cop3")
@@ -192,7 +192,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="MainCamera" type="Camera3D" parent="." unique_id=1160022686]
 physics_interpolation_mode = 2
-transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.1075268e-08, -34.812286, 11.06094, 0)
+transform = Transform3D(-4.371139e-08, 0.34202012, -0.93969256, 0, 0.93969256, 0.34202012, 1, 1.4950174e-08, -4.1075264e-08, -34.812286, 11.06094, 0)
 top_level = true
 near = 0.01
 
@@ -229,11 +229,11 @@ shape = SubResource("BoxShape3D_1ffxv")
 debug_color = Color(0.7696154, 0.40394756, 0.50025624, 0.85490197)
 
 [node name="StreetSection" parent="." unique_id=857182125 instance=ExtResource("1_132de")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, 0, 0)
+transform = Transform3D(1.06, 0, 0, 0, 1.2, 0, 0, 0, 1.8, 0, 0, 0)
 metadata/_edit_lock_ = true
 
 [node name="RChannel" type="Node3D" parent="." unique_id=1324923146]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.3962145, 0.6187515, -17.758968)
+transform = Transform3D(-4.371139e-08, 0, 1.076, 0, 1, 0, -1, 0, -4.7033453e-08, 12.42203, 0.6187515, -19.254955)
 metadata/_edit_lock_ = true
 
 [node name="MiddleChannel" parent="RChannel" unique_id=471620333 instance=ExtResource("4_1c485")]
@@ -270,7 +270,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.6
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.241763, 1.091613, -7.022627)
 
 [node name="LChannel" type="Node3D" parent="." unique_id=252729681]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.3962145, 0.6187515, 1.2324352)
+transform = Transform3D(-4.371139e-08, 0, 1.07, 0, 1, 0, -1, 0, -4.6771188e-08, 12.206019, 0.6187515, 2.7232943)
 metadata/_edit_lock_ = true
 
 [node name="MiddleChannel" parent="LChannel" unique_id=2127970537 instance=ExtResource("4_1c485")]
@@ -294,17 +294,17 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.
 [node name="grasspatch" parent="LChannel/Dirt" unique_id=1155229348 instance=ExtResource("1_83jsx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.848953, 1.091613, -7.022627)
 
-[node name="grasspatch2" parent="LChannel/Dirt" unique_id=1920699212 instance=ExtResource("1_83jsx")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.0215063, 1.091613, -7.022627)
+[node name="G_grasspatch1" parent="LChannel/Dirt" unique_id=1920699212 instance=ExtResource("1_83jsx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.973723, 1.091613, -7.022627)
 
-[node name="grasspatch3" parent="LChannel/Dirt" unique_id=1751309261 instance=ExtResource("1_83jsx")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.770522, 1.091613, -7.022627)
+[node name="G_grasspatch2" parent="LChannel/Dirt" unique_id=1751309261 instance=ExtResource("1_83jsx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.8988695, 1.091613, -7.022627)
 
 [node name="grasspatch4" parent="LChannel/Dirt" unique_id=1834613331 instance=ExtResource("1_83jsx")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.661224, 1.091613, -7.022627)
 
 [node name="grasspatch5" parent="LChannel/Dirt" unique_id=1965841860 instance=ExtResource("1_83jsx")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.241763, 1.091613, -7.022627)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.625713, 1.091613, -7.022627)
 
 [node name="Water" parent="LChannel" unique_id=502722269 instance=ExtResource("15_jniag")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.272573, -0.65523696, -11.334661)
@@ -330,6 +330,7 @@ script = SubResource("GDScript_hixgh")
 camera_manager = NodePath("../CameraManager")
 
 [node name="SimpleGrassTextured" type="MultiMeshInstance3D" parent="." unique_id=1849191720]
+visible = false
 material_override = SubResource("ShaderMaterial_jniag")
 multimesh = SubResource("MultiMesh_jniag")
 script = ExtResource("9_3cop3")

@@ -6,8 +6,8 @@ signal results_updated()
 var parameters = {
 	"Cp": 0.70,
 	"Cb": 0.10,
-	"Atotal": 1015.0,
-	"bio_pct": 41.0,
+	"Atotal": 1391.0,
+	"bio_pct": 30.0,
 	"I_mean": 50.0,
 	"storm_dur_min": 30.0,
 	"dt": 1.0,
