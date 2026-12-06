@@ -8,9 +8,9 @@ var parameters = {
 	"Cb": 0.10,
 	"Atotal": 1391.0,
 	"bio_pct": 30.0,
-	"I_mean": 50.0,
-	"storm_dur_min": 30.0,
-	"dt": 1.0,
+	"I_mean": 10.0,
+	"storm_dur_min": 10.0,
+	"dt": 1.1,
 	"phi": 0.40,
 	"ksat_mmhr": 150.0,
 	"H_TRIGGER_OPEN": 50.0

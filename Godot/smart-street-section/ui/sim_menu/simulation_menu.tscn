@@ -255,7 +255,17 @@ func _on_simulation_loaded() -> void:
 	time_slider.set_value_no_signal(0.0)
 	_on_time_changed(0.0)
 
+#handling rain
+func _update_rain() -> void:
+	var should_rain: bool = (
+		time_slider.value > time_slider.min_value
+		and time_slider.value < time_slider.max_value
+	)
 
+	if RainManager.is_raining != should_rain:
+		RainManager.is_raining = should_rain
+		RainManager.rain.emit(should_rain)
+		
 func _on_time_changed(time_seconds: float) -> void:
 	var timeline: Array[Dictionary] = MatlabBridge.timeline
 
@@ -287,6 +297,8 @@ func _on_time_changed(time_seconds: float) -> void:
 
 	SimulationManager.results_updated.emit()
 	state_changed.emit(current_state)
+	
+	_update_rain()
 "
 
 [node name="SimulationMenu" type="CanvasLayer" unique_id=1730296391]
@@ -586,7 +598,7 @@ connected_parameter = "storm_dur_min"
 layout_mode = 2
 min_value = 5.0
 max_value = 90.0
-value = 5.0
+value = 10.0
 
 [node name="Label3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer" unique_id=1897924446 node_paths=PackedStringArray("slider")]
 layout_mode = 2

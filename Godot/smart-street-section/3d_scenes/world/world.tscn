@@ -109,7 +109,15 @@ func toggle_emitting(toggle: bool) -> void:
 
 
 func update_intensity() -> void:
-	var intensity: float = SimulationManager.parameters[\"I_mean\"]
+	
+	#fetching intensity
+	var inputs: Dictionary = SimulationManager.parameters
+	if not MatlabBridge.run_parameters.is_empty():
+		inputs = MatlabBridge.run_parameters
+
+	var intensity: float = inputs[\"I_mean\"]
+	
+	# calculating the speed and amount of particles depending on the rain intensity
 	var intensity_ratio: float = clampf(
 		intensity / maxf(max_rain_intensity, 0.001),
 		0.0,
