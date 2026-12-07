@@ -97,6 +97,14 @@ func _on_h_slider_value_changed(value: float) -> void:
 	slider_value_changed(value)
 "
 
+[sub_resource type="GDScript" id="GDScript_7xr3a"]
+script/source = "extends SliderLabel
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	slider_value_changed(value)
+"
+
 [sub_resource type="GDScript" id="GDScript_gwapw"]
 script/source = "extends Label
 
@@ -504,26 +512,34 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1192406782 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Total Street Area =   1391                   "
+text = "Total Street Area (m^2) =                     "
 script = SubResource("GDScript_pxi8h")
 slider = NodePath("../HSlider")
-label_text = "Total Street Area  "
+label_text = "Total Street Area (m^2) =     "
 connected_parameter = "Atotal"
 
-[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1087151841]
-visible = false
+[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer" unique_id=1457051018]
 layout_mode = 2
+min_value = 1390.0
+max_value = 2000.0
+step = 10.0
+value = 1390.0
 
 [node name="SliderContainer2" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry" unique_id=811245452]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2" unique_id=495609016]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2" unique_id=495609016 node_paths=PackedStringArray("slider")]
 layout_mode = 2
-text = "Bioretention Area Share  = 30 %        "
+text = "Bioretention Area Share  (%) =        "
+script = SubResource("GDScript_7xr3a")
+slider = NodePath("../HSlider")
+label_text = "Bioretention Area Share  (%) = "
+connected_parameter = "bio_pct"
 
-[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2" unique_id=644637337]
-visible = false
+[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2" unique_id=1650414882]
 layout_mode = 2
+max_value = 50.0
+value = 15.0
 
 [node name="SliderContainer3" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry" unique_id=164816066]
 layout_mode = 2
@@ -532,10 +548,6 @@ layout_mode = 2
 layout_mode = 2
 text = "Composite Runoff Coefficient =        "
 script = SubResource("GDScript_gwapw")
-
-[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer3" unique_id=1774195289]
-visible = false
-layout_mode = 2
 
 [node name="Rain Parameters" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1480832525]
 visible = false
@@ -597,7 +609,7 @@ connected_parameter = "storm_dur_min"
 [node name="HSlider2" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer" unique_id=407993890]
 layout_mode = 2
 min_value = 5.0
-max_value = 90.0
+max_value = 240.0
 value = 10.0
 
 [node name="Label3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer" unique_id=1897924446 node_paths=PackedStringArray("slider")]
@@ -731,7 +743,6 @@ scrollable = false
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/BioRetentionControls/SliderContainer/Label" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer/Label" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer2/Label" method="_on_h_slider_value_changed"]
-[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer3/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/CatchmentGeometry/SliderContainer3/Label" method="_on_h_slider_value_changed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" method="_on_pressed"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/HBoxContainer/Start" method="_on_toggled"]
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer/HSlider" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Rain Parameters/MarginContainer/VBoxContainer/SliderContainer/Label" method="_on_h_slider_value_changed"]

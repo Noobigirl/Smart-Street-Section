@@ -13,7 +13,8 @@ var parameters = {
 	"dt": 1.1,
 	"phi": 0.40,
 	"ksat_mmhr": 150.0,
-	"H_TRIGGER_OPEN": 50.0
+	"H_TRIGGER_OPEN": 50.0,
+	"soil_depth_m": 0.3,
 }
 
 # LATEST SIMULATION OUTPUTS
@@ -22,8 +23,6 @@ var results = {}
 
 func _ready() -> void:
 	calculate_composite()
-
-
 
 func set_parameter(key: String, value: float) -> void:
 	parameters[key] = value

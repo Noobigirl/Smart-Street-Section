@@ -13,7 +13,7 @@ uniform float distortion = 0.0;
 
 uniform vec3 shallow_color : source_color = vec3(0.431, 0.424, 0.306);
 uniform vec3 deep_color : source_color = vec3(0.278, 0.243, 0.149);
-uniform vec3 rim_color : source_color = vec3(0.349, 0.318, 0.231);
+uniform vec3 rim_color : source_color = vec3(0.431, 0.424, 0.306);
 
 uniform float color_mix : hint_range(0.0, 1.0, 0.01) = 0.88;
 uniform float water_alpha : hint_range(0.0, 1.0, 0.01) = 0.9;

@@ -6,6 +6,37 @@
 [sub_resource type="BoxMesh" id="BoxMesh_mksn4"]
 size = Vector3(4, 1, 50)
 
+[sub_resource type="GDScript" id="GDScript_jy4et"]
+script/source = "extends Node
+
+## Node containing the WaterAccumulator script.
+@export var water_accumulator: WaterAccumulator
+
+## Water depth, in millimetres, represented by fill = 1.0.
+@export var full_depth_mm: float = 50.0
+
+
+func _ready() -> void:
+	if water_accumulator == null:
+		push_error(\"SurfaceWaterController: Assign a WaterAccumulator.\")
+		return
+
+	if full_depth_mm <= 0.0:
+		push_error(\"SurfaceWaterController: full_depth_mm must be positive.\")
+		return
+
+	SimulationManager.results_updated.connect(_update_surface_water)
+	_update_surface_water()
+
+
+func _update_surface_water() -> void:
+	var depth_mm: float = SimulationManager.results.get(
+		\"surface_water_depth_mm\", 0.0
+	)
+
+	water_accumulator.set_fill_ratio(depth_mm / full_depth_mm)
+"
+
 [node name="SurfaceWater" type="Node3D" unique_id=360131633]
 
 [node name="SurfaceWater" type="MeshInstance3D" parent="." unique_id=1226929263]
@@ -17,3 +48,7 @@ script = ExtResource("1_jy4et")
 water_mesh = NodePath("../SurfaceWater")
 water_shader = ExtResource("2_jy4et")
 metadata/_custom_type_script = "uid://bdjnui1nluv5b"
+
+[node name="SurfaceWaterController" type="Node" parent="." unique_id=1397230996 node_paths=PackedStringArray("water_accumulator")]
+script = SubResource("GDScript_jy4et")
+water_accumulator = NodePath("../WaterAccumulator")
