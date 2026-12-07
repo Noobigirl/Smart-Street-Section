@@ -15,6 +15,9 @@ var parameters = {
 	"ksat_mmhr": 150.0,
 	"H_TRIGGER_OPEN": 50.0,
 	"soil_depth_m": 0.3,
+	"gate_flow_capacity_lps": 5.0,
+	"H_TRIGGER_CLOSE": 5.0,
+	"gate_min_open_sec": 60.0,
 }
 
 # LATEST SIMULATION OUTPUTS

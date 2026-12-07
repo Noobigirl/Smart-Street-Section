@@ -229,86 +229,6 @@ func _on_toggled(toggled_on: bool) -> void:
 	
 "
 
-[sub_resource type="GDScript" id="GDScript_bah46"]
-script/source = "extends Control
-
-signal state_changed(state: Dictionary)
-
-@onready var time_slider: VSlider = $VSlider
-@onready var time_label: Label = $Label
-
-var current_state: Dictionary = {}
-
-
-func _ready() -> void:
-	time_slider.editable = false
-	time_label.text = \"Time: --:--\"
-
-	time_slider.value_changed.connect(_on_time_changed)
-	MatlabBridge.simulation_loaded.connect(_on_simulation_loaded)
-
-	# Also handle a timeline loaded before this node was created.
-	if not MatlabBridge.timeline.is_empty():
-		_on_simulation_loaded()
-
-
-func _on_simulation_loaded() -> void:
-	var timeline: Array[Dictionary] = MatlabBridge.timeline
-
-	time_slider.min_value = 0.0
-	time_slider.max_value = timeline.back()[\"time_seconds\"]
-	time_slider.step = 0.0
-	time_slider.editable = true
-
-	time_slider.set_value_no_signal(0.0)
-	_on_time_changed(0.0)
-
-#handling rain
-func _update_rain() -> void:
-	var should_rain: bool = (
-		time_slider.value > time_slider.min_value
-		and time_slider.value < time_slider.max_value
-	)
-
-	if RainManager.is_raining != should_rain:
-		RainManager.is_raining = should_rain
-		RainManager.rain.emit(should_rain)
-		
-func _on_time_changed(time_seconds: float) -> void:
-	var timeline: Array[Dictionary] = MatlabBridge.timeline
-
-	if timeline.is_empty():
-		return
-
-	# Find the latest sample at or before the selected time.
-	var low: int = 0
-	var high: int = timeline.size() - 1
-
-	while low < high:
-		var middle: int = floori((low + high + 1) / 2.0)
-
-		if timeline[middle][\"time_seconds\"] <= time_seconds:
-			low = middle
-		else:
-			high = middle - 1
-
-	current_state = timeline[low].duplicate()
-
-	# Preserve existing results such as C_comp.
-	SimulationManager.results.merge(current_state, true)
-
-	var sample_time: float = current_state[\"time_seconds\"]
-	var minutes: int = floori(sample_time / 60.0)
-	var seconds: int = floori(sample_time) % 60
-
-	time_label.text = \"Time: %02d:%02d\" % [minutes, seconds]
-
-	SimulationManager.results_updated.emit()
-	state_changed.emit(current_state)
-	
-	_update_rain()
-"
-
 [node name="SimulationMenu" type="CanvasLayer" unique_id=1730296391]
 script = SubResource("GDScript_hixgh")
 
@@ -697,41 +617,6 @@ grow_horizontal = 0
 toggle_mode = true
 text = "Show Menu"
 script = SubResource("GDScript_mksn4")
-
-[node name="TimeSlider" type="Control" parent="." unique_id=1531314833]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = SubResource("GDScript_bah46")
-
-[node name="Label" type="Label" parent="TimeSlider" unique_id=564964337]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = 1011.0
-offset_top = 116.0
-offset_right = 1076.0
-offset_bottom = 165.0
-grow_horizontal = 0
-text = "Time: 
-"
-
-[node name="VSlider" type="VSlider" parent="TimeSlider" unique_id=412578404]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 977.0
-offset_top = 131.5
-offset_right = 1112.0
-offset_bottom = 476.5
-grow_horizontal = 0
-grow_vertical = 2
-scrollable = false
 
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Brick Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Brick Street" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Concrete Street" to="PanelContainer/MarginContainer/VBoxContainer/TabContainer/Initial Parameters/MarginContainer/VBoxContainer/PavementControls/FoldableContainer/ButtonContainer/Concrete Street" method="_on_pressed"]

@@ -27,8 +27,20 @@ render_mode blend_mix,depth_draw_never,cull_disabled,unshaded,ambient_light_disa
 uniform sampler2D texture_albedo : source_color,filter_nearest,repeat_disable;
 
 
+uniform float height_offset_y = 0.0;
+
+
 void fragment() {
 	vec4 color = textureLod(texture_albedo, UV, 0.0);
+	// The texture stores the world height at creation. Apply platform motion
+	// here, including carries between the packed R/G/B height components.
+	if (color.a > 0.0 && height_offset_y != 0.0) {
+		highp float height = (round(color.r * 255.0) - 75.0) * 180.0
+				+ (round(color.g * 255.0) - 75.0) + color.b + height_offset_y;
+		color.r = (floor(height / 180.0) + 75.0) / 255.0;
+		color.g = (floor(height - ((round(color.r * 255.0) - 75.0) * 180.0)) + 75.0) / 255.0;
+		color.b = mod(abs(height), 1.0);
+	}
 	ALBEDO = color.rgb;
 	ALPHA = color.a;
 }

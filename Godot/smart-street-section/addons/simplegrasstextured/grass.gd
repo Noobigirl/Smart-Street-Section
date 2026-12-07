@@ -127,6 +127,11 @@ var _force_update_multimesh := false
 var _properties = []
 var _node_height_map = null
 var _singleton = null
+# Translation-only moving-platform support. Keep rendering and interaction data
+# in sync without rebuilding the MultiMesh or height-map texture every frame.
+var _initial_global_position := Vector3.ZERO
+var _height_map_origin := Vector3.ZERO
+var _height_map_alignment := Vector3.ZERO
 
 
 func _init():
@@ -144,6 +149,7 @@ func _init():
 
 
 func _ready():
+	_initial_global_position = global_position
 	if Engine.is_editor_hint():
 		set_process(true)
 	else:
@@ -183,9 +189,9 @@ func _ready():
 	material_override = _material
 	
 	set_disable_scale(disable_node_scale)
-	if disable_node_rotation:
-		set_notify_transform(true)
+	set_notify_transform(true)
 	update_all_material()
+	_sync_platform_translation()
 
 
 func _notification(what: int) -> void:
@@ -194,6 +200,19 @@ func _notification(what: int) -> void:
 			var prev_scale := scale
 			global_rotation = Vector3.ZERO
 			scale = prev_scale
+		if is_node_ready() and not Engine.is_editor_hint():
+			_sync_platform_translation()
+
+
+func _sync_platform_translation() -> void:
+	if not is_inside_tree():
+		return
+	_material.set_shader_parameter("platform_motion_offset", global_position - _initial_global_position)
+	if is_instance_valid(_node_height_map):
+		_node_height_map.global_position = global_position + (global_basis * _height_map_alignment)
+		_node_height_map.global_rotation = global_rotation
+		var mat := _node_height_map.material_override as ShaderMaterial
+		mat.set_shader_parameter("height_offset_y", global_position.y - _height_map_origin.y)
 
 
 func update_all_material():
@@ -637,8 +656,9 @@ func _update_height_map() -> void:
 		0,
 		(aabb.position.z + (aabb.size.z / 2.0))
 	)
-	_node_height_map.global_position = global_position + (global_basis * align)
-	_node_height_map.global_rotation = global_rotation
+	_height_map_alignment = align
+	_height_map_origin = global_position
+	_sync_platform_translation()
 	_node_height_map.visible = visible
 
 func _update_material_shader() -> bool:

@@ -48,6 +48,9 @@ uniform float optimization_level = 7.0;
 uniform float optimization_dist_min = 10.0;
 uniform float optimization_dist_max = 50.0;
 uniform float grass_size_y = 1.0;
+// Only the random seed follows the platform. Wind, LOD and interactions use
+// the current world-space position.
+uniform vec3 platform_motion_offset = vec3(0.0);
 uniform bool interactive_mode = true;
 uniform float interactive_level_xz = 3.0;
 uniform float interactive_level_y = 0.3;
@@ -90,8 +93,11 @@ float wrap(float value, float min, float max) {
 
 
 void vertex() {
-	float lev = pow(abs((VERTEX.y - NODE_POSITION_WORLD.y) / grass_size_y), 1.7 + sgt_wind_strength);
-	float rand = wrap(dot(NODE_POSITION_WORLD, NODE_POSITION_WORLD * 10.0), 0.0, 256.0);
+	// MODEL_MATRIX includes both the parent and this MultiMesh instance.
+	vec3 grass_root_world = MODEL_MATRIX[3].xyz;
+	vec3 seed_position = grass_root_world - platform_motion_offset;
+	float lev = pow(abs((VERTEX.y - grass_root_world.y) / grass_size_y), 1.7 + sgt_wind_strength);
+	float rand = wrap(dot(seed_position, seed_position * 10.0), 0.0, 256.0);
 	float randf = fract(rand);
 	int randi = int(randf * 10.0);
 
@@ -99,7 +105,7 @@ void vertex() {
 	uv_align /= texture_frames;
 	uv_scale = vec2(1.0 / texture_frames.x, 1.0 / texture_frames.y);
 
-	float text_wind = texture(sgt_wind_pattern, (vec2(NODE_POSITION_WORLD.x, NODE_POSITION_WORLD.z) * 0.005) - sgt_wind_movement.xz).r;
+	float text_wind = texture(sgt_wind_pattern, (vec2(grass_root_world.x, grass_root_world.z) * 0.005) - sgt_wind_movement.xz).r;
 	VERTEX.x += text_wind * lev * sgt_wind_strength * sgt_wind_direction.x * (1.0 - grass_strength);
 	VERTEX.z += text_wind * lev * sgt_wind_strength * sgt_wind_direction.z * (1.0 - grass_strength);
 	VERTEX.x += sin(rand + sgt_wind_movement.y) * lev * ((1.0 - grass_strength) / 10.0);
@@ -109,28 +115,28 @@ void vertex() {
 	VERTEX.z += cos(rand + sgt_wind_movement.y) * lev * ((1.0 - grass_strength) / 10.0);
 	VERTEX.z += sgt_wind_direction.z * lev * (sgt_wind_strength + (sin(TIME + rand) * 0.2 * (1.0 - grass_strength) * min(1.0, sgt_wind_turbulence))) * (1.0 - grass_strength);
 
-	vec3 align = VERTEX - NODE_POSITION_WORLD;
+	vec3 align = VERTEX - grass_root_world;
 	float scale_rand = ((float(randi % 5) / 5.0) * scale_var);
 	float dist = 1.0;
 	if(optimization_by_distance) {
-		float node_dist = distance(NODE_POSITION_WORLD, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+		float node_dist = distance(grass_root_world, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
 		dist = 1.0 - clamp(float(randi % int(max(1.0, node_dist / optimization_level))), 0.0, 1.0);
 		dist *= smoothstep(optimization_dist_max, optimization_dist_min, node_dist);
 	}
 
 	vec3 scale = vec3(scale_w, scale_h, scale_w) * (1.0 + scale_rand);
-	VERTEX = NODE_POSITION_WORLD + (align * dist * scale);
+	VERTEX = grass_root_world + (align * dist * scale);
 
 	if(dist > 0.0 && interactive_mode) {
-		float node_x = NODE_POSITION_WORLD.x / 50.0;
-		float node_z = NODE_POSITION_WORLD.z / 50.0;
+		float node_x = grass_root_world.x / 50.0;
+		float node_z = grass_root_world.z / 50.0;
 		vec2 uv_disp = vec2(clamp((node_x - (sgt_player_position.x - 0.5)), 0.0, 1.0), clamp((node_z - (sgt_player_position.z - 0.5)), 0.0, 1.0));
 		vec3 norm_mov = textureLod(sgt_normal_displacement, uv_disp - sgt_player_mov.xz, 0).rgb;
 		float time = get_value(sgt_motion_texture, uv_disp) / 65535.0;
 		norm_mov.xy = (norm_mov.xy * 2.0 - 1.0) * interactive_level_xz * lev;
 		VERTEX.xz += norm_mov.xy * (sin(time * time * 15.0) / 2.0) * (1.0 - time);
 		VERTEX.xz += norm_mov.xy * 0.5;
-		VERTEX.y -= (VERTEX.y - NODE_POSITION_WORLD.y) * norm_mov.b * interactive_level_y;
+		VERTEX.y -= (VERTEX.y - grass_root_world.y) * norm_mov.b * interactive_level_y;
 	}
 	v_normal_grass = (MODELVIEW_MATRIX * vec4(0.0, 1.0, 0.0, 1.0)).xyz - NODE_POSITION_VIEW;
 }
